@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jihan Hasna Iftinan — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<style>
+  :root {
+    --bg:#0a0b14;--bg2:#0f1022;--bg3:#141629;--card:#161830;--border:#232545;
+    --accent:#6c63ff;--accent2:#a78bfa;--accent3:#38bdf8;
+    --text:#e8e9f3;--muted:#7b7fa6;--white:#ffffff;
+    --grad:linear-gradient(135deg,#6c63ff 0%,#38bdf8 100%);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 6%;backdrop-filter:blur(18px);background:rgba(10,11,20,0.75);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'DM Serif Display',serif;font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{background:var(--grad);color:#fff !important;padding:0.5rem 1.25rem;border-radius:100px;font-size:0.8rem !important;transition:opacity 0.2s !important;}
+  .nav-cta:hover{opacity:0.85;}
+  /* Mobile nav link styles */
+.mobile-nav-link {
+  display: block;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+.mobile-nav-link:hover {
+  background: rgba(108,99,255,0.1);
+  color: var(--text);
+}
+.mobile-nav-cta {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--grad) !important;
+  color: #fff !important;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Hamburger hanya muncul di mobile */
+@media(max-width:900px) {
+  #nav-hamburger { display:block !important; }
+}
+
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 6% 5rem;gap:4rem;position:relative;overflow:hidden;}
+  #hero::after{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(108,99,255,0.15) 0%,transparent 70%);pointer-events:none;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:1.25rem;}
+  .hero-eyebrow span{width:28px;height:1px;background:var(--accent2);display:inline-block;}
+  .hero-title{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1;color:var(--white);margin-bottom:0.3rem;}
+  .hero-title em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:1.25rem 0 2rem;line-height:1.75;}
+  .hero-sub strong{color:var(--accent3);font-weight:500;}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--grad);color:#fff;border-radius:100px;text-decoration:none;font-size:0.9rem;font-weight:600;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 24px rgba(108,99,255,0.35);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,99,255,0.5);}
+  .btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border:1px solid var(--border);color:var(--text);border-radius:100px;text-decoration:none;font-size:0.9rem;font-weight:600;transition:border-color 0.2s,background 0.2s;}
+  .btn-ghost:hover{border-color:var(--accent);background:rgba(108,99,255,0.08);}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border);}
+  .stat{display:flex;flex-direction:column;}
+  .stat-num{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-label{font-size:0.75rem;color:var(--muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.08em;}
+
+  .hero-visual{display:flex;justify-content:center;align-items:flex-end;position:relative;}
+  .hero-photo-wrap{position:relative;width:100%;max-width:420px;}
+  .hero-photo-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,transparent 40%);z-index:1;border-radius:32px;}
+  .hero-photo-wrap img{width:100%;height:580px;object-fit:cover;object-position:top center;border-radius:32px;display:block;filter:grayscale(10%);}
+  .hero-photo-wrap::after{content:'';position:absolute;inset:0;border-radius:32px;border:1px solid rgba(108,99,255,0.3);pointer-events:none;z-index:2;}
+  .floating-badge{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:rgba(15,16,34,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;padding:0.75rem 1.5rem;font-size:0.78rem;color:var(--text);display:flex;align-items:center;gap:0.5rem;white-space:nowrap;z-index:3;animation:float 4s ease-in-out infinite;}
+  .floating-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s ease-in-out infinite;flex-shrink:0;}
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-6px);}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  section{padding:6rem 6%;}
+  .section-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem;}
+  .section-eyebrow::before{content:'';width:20px;height:1px;background:var(--accent2);}
+  .section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,2.75rem);color:var(--white);line-height:1.2;margin-bottom:1rem;}
+  .section-desc{color:var(--muted);max-width:520px;line-height:1.75;}
+
+  /* ── ABOUT ── */
+  #about{background:var(--bg2);}
+  .about-heading{margin-bottom:2.5rem;}
+  .about-heading .section-eyebrow{margin-bottom:0.75rem;}
+  .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .about-left{}
+  .about-text p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-size:0.9rem;}
+  .about-text p strong{color:var(--accent3);font-weight:500;}
+  .about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;}
+  .tag{padding:0.35rem 0.9rem;border-radius:100px;border:1px solid var(--border);font-size:0.78rem;color:var(--muted);transition:all 0.2s;}
+  .tag:hover{border-color:var(--accent);color:var(--accent2);background:rgba(108,99,255,0.08);}
+  .about-right{display:flex;flex-direction:column;gap:1.25rem;}
+  .about-skillcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;}
+  .about-skillcard-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.1rem;}
+  .skill-bars{display:flex;flex-direction:column;gap:0.85rem;}
+  .skill-bar-item{display:flex;flex-direction:column;gap:0.35rem;}
+  .skill-bar-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);}
+  .skill-bar-track{height:5px;background:var(--bg3);border-radius:100px;overflow:hidden;}
+  .skill-bar-fill{height:100%;border-radius:100px;background:var(--grad);animation:barFill 1.4s cubic-bezier(0.4,0,0.2,1) forwards;}
+  @keyframes barFill{from{width:0}}
+  .about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;}
+  .highlight-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:0.85rem 0.9rem;display:flex;gap:0.65rem;align-items:flex-start;transition:border-color 0.2s,transform 0.2s;}
+  .highlight-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .highlight-icon{width:28px;height:28px;flex-shrink:0;border-radius:7px;background:rgba(108,99,255,0.12);display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+  .highlight-title{font-weight:600;font-size:0.75rem;color:var(--white);margin-bottom:0.15rem;line-height:1.3;}
+  .highlight-desc{font-size:0.68rem;color:var(--muted);line-height:1.35;}
+
+  /* ── SKILLS ── */
+  #skills{background:var(--bg);}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+
+  .skill-category{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
+  }
+  .skill-category:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 16px 40px rgba(108,99,255,0.12);}
+
+  /* ── SKILL PREVIEW: 2 area — kiri teks, kanan gambar cover ── */
+  .skill-preview{
+    position:relative;
+    height:130px;
+    background:#959ec9;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+
+  /* Kiri: area teks */
+  .skill-preview-text{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:0.45rem;
+    padding:1rem 0.75rem 1rem 1.1rem;
+    position:relative;
+    z-index:1;
+    background:#959ec9;
+  }
+  .skill-preview-text::after{
+    content:'';position:absolute;right:0;top:15%;bottom:15%;
+    width:1px;background:rgba(255,255,255,0.25);
+  }
+  .spt-item{display:flex;flex-direction:column;gap:0.08rem;}
+  .spt-name{
+    font-size:0.71rem;font-weight:700;color:#ffffff;
+    line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .spt-tool{font-size:0.6rem;color:#ffffff;line-height:1.2;}
+
+  /* Kanan: area gambar full-cover */
+  .skill-preview-visual{
+    position:relative;
+    overflow:hidden;
+  }
+  .skill-preview-visual img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    transition:transform 0.4s ease;
+  }
+  .skill-category:hover .skill-preview-visual img{
+    transform:scale(1.06);
+  }
+  /* Overlay gradient kiri agar nyambung */
+  .skill-preview-visual::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:24px;
+    background:linear-gradient(to right,#959ec9,transparent);
+    z-index:1;
+  }
+  /* Fallback emoji */
+  .skill-preview-visual .preview-emoji{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;
+    background:linear-gradient(135deg,rgba(108,99,255,0.1),rgba(56,189,248,0.08));
+  }
+
+  /* Card body below preview */
+  .skill-body{padding:1.1rem 1.4rem 1.4rem;}
+  .skill-header{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;}
+  .skill-cat-icon{font-size:1.25rem;line-height:1;}
+  .skill-cat-title{font-weight:700;color:var(--white);font-size:0.9rem;}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:0.35rem;}
+  .skill-pill{padding:0.28rem 0.65rem;border-radius:6px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);font-size:0.72rem;color:var(--accent2);font-weight:500;}
+
+  /* ── EXPERIENCE ── */
+  #experience{background:var(--bg2);}
+  .timeline{position:relative;margin-top:3rem;padding-left:2rem;}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent);}
+  .timeline-item{position:relative;padding:0 0 3rem 2.5rem;}
+  .timeline-dot{position:absolute;left:-2.5rem;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg2);box-shadow:0 0 0 3px rgba(108,99,255,0.2);}
+  .timeline-period{font-size:0.75rem;color:var(--accent3);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.4rem;}
+  .timeline-title{font-weight:700;font-size:1.05rem;color:var(--white);margin-bottom:0.2rem;}
+  .timeline-org{font-size:0.85rem;color:var(--accent2);margin-bottom:0.75rem;}
+  .timeline-desc{font-size:0.875rem;color:var(--muted);line-height:1.75;}
+  .timeline-badge{display:inline-flex;align-items:center;gap:0.4rem;padding:0.25rem 0.7rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:100px;font-size:0.72rem;color:#22c55e;font-weight:600;margin-top:0.5rem;}
+  .certificate-section{
+    margin-top:20px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.certificate-card{
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid #e5e7eb;
+    background:#fff;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.certificate-card img{
+    width:220px;
+    height:auto;
+    display:block;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+.certificate-card img:hover{
+    transform:scale(1.03);
+}
+.pdf-card{width:100px;height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap: 2px;text-decoration:none;border-radius:14px;background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);color:var(--accent2);transition:all 0.2s;text-align:center;padding:0 8px;}
+
+.pdf-card:hover{
+    transform:translateY(-4px);
+    background:rgba(108,99,255,.25);
+    color:#fff;
+}
+
+.pdf-card i{
+    font-size:2.2rem;
+    
+}
+
+.pdf-card span{font-size:0.72rem;font-weight:600;white-space:nowrap;}
+/* ── MODAL ── */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(0,0,0,0.9);z-index:99999;justify-content:center;align-items:center;}
+.modal.active{display:flex;}
+.modal-box{position:relative;max-width:90vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.modal-content{max-width:100%;max-height:75vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:zoomIn .25s ease;object-fit:contain;}
+
+/* Tombol X baru */
+.close{
+  position:fixed;top:20px;right:24px;
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(8px);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:20px;
+  cursor:pointer;
+  transition:background 0.2s,transform 0.2s;
+  z-index:100000;
+  line-height:1;
+}
+.close:hover{background:rgba(255,255,255,0.25);transform:scale(1.1);}
+
+/* Slider navigation */
+.modal-nav{display:flex;align-items:center;gap:1rem;}
+.modal-arrow{
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(8px);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:18px;
+  cursor:pointer;
+  transition:background 0.2s,transform 0.2s;
+  flex-shrink:0;
+}
+.modal-arrow:hover{background:rgba(108,99,255,0.5);transform:scale(1.1);}
+.modal-arrow:disabled{opacity:0.3;cursor:not-allowed;}
+
+.modal-counter{font-size:0.82rem;color:rgba(255,255,255,0.6);min-width:50px;text-align:center;}
+
+/* Dots indicator */
+.modal-dots{display:flex;gap:6px;justify-content:center;}
+.modal-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.2s;}
+.modal-dot.active{background:#6c63ff;transform:scale(1.3);}
+
+/* Certificate section */
+.certificate-section{margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.certificate-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.certificate-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(108,99,255,0.2);}
+.certificate-card img{width:180px;height:120px;object-fit:cover;display:block;}
+.cert-add-btn{
+  width:80px;height:80px;
+  border-radius:14px;
+  border:2px dashed var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:0.65rem;color:var(--muted);cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+}
+.cert-add-btn:hover{border-color:var(--accent);color:var(--accent2);}
+
+@keyframes zoomIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+    /* ── PROJECTS ── */
+  #projects{background:var(--bg);}
+  .projects-filter{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:2rem;margin-bottom:2.5rem;}
+  .filter-btn{padding:0.45rem 1.1rem;border-radius:100px;border:1px solid var(--border);background:none;color:var(--muted);font-size:0.82rem;font-family:inherit;cursor:pointer;transition:all 0.2s;}
+  .filter-btn.active,.filter-btn:hover{background:rgba(108,99,255,0.12);border-color:var(--accent);color:var(--accent2);}
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;cursor:pointer;display:flex;flex-direction:column;}
+  .project-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 60px rgba(108,99,255,0.15);}
+  .project-thumb{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden;}
+  .project-thumb::after{content:'';position:absolute;inset:0;background:var(--grad);opacity:0.08;}
+  .project-type-badge{position:absolute;top:12px;right:12px;padding:0.25rem 0.65rem;border-radius:6px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+  .badge-uiux{background:rgba(108,99,255,0.25);color:var(--accent2);}
+  .badge-ml{background:rgba(56,189,248,0.2);color:var(--accent3);}
+  .badge-data{background:rgba(251,146,60,0.2);color:#fb923c;}
+  .project-body{padding:1.25rem;flex:1;display:flex;flex-direction:column;}
+  .project-title{font-weight:700;font-size:0.95rem;color:var(--white);margin-bottom:0.4rem;}
+  .project-desc{font-size:0.8rem;color:var(--muted);line-height:1.65;flex:1;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:1rem;}
+  .project-tag{padding:0.2rem 0.55rem;border-radius:5px;background:var(--bg3);font-size:0.7rem;color:var(--muted);}
+ 
+  /* Project thumb dengan gambar */
+  .project-thumb--img{padding:0;overflow:hidden;}
+  .project-thumb--img img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;object-position:center top;
+    transition:transform 0.4s ease;
+  }
+  .project-card:hover .project-thumb--img img{transform:scale(1.05);}
+  .project-thumb--img::after{opacity:0.04;}
+
+  /* ── PROJECT POPUP ── */
+.proj-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:99999;align-items:center;justify-content:center;padding:1rem;}
+.proj-overlay.active{display:flex;}
+.proj-popup{background:var(--card);border:1px solid var(--border);border-radius:24px;width:100%;max-width:780px;overflow:hidden;position:relative;animation:zoomIn .25s ease;max-height:90vh;}.proj-popup{background:var(--card);border:1px solid var(--border);border-radius:24px;width:95%;max-width:1000px;overflow:hidden;position:relative;animation:zoomIn .25s ease;max-height:92vh;}
+.proj-popup-layout{display:grid;grid-template-columns:1.3fr 1fr;align-items:stretch;}
+.proj-close{position:absolute;top:14px;right:14px;width:38px;height:38px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:18px;z-index:10;transition:background .2s,transform .2s;line-height:1;}
+.proj-close:hover{background:rgba(255,255,255,0.25);transform:scale(1.1);}
+.proj-slider{
+  position:relative;
+  background:#000;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.proj-slider img{
+  width:100%;height:100%;
+  min-height:420px;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  background:#0a0b14;
+}
+.proj-slider video{
+  width:100%;
+  height:auto;
+  max-height:520px;
+  min-height:300px;
+  object-fit:contain;
+  display:block;
+  background:#000;
+}
+.proj-slider iframe{
+  width:100%;
+  height:420px;
+  border:none;
+  display:block;
+}
+.proj-sarr{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;transition:background .2s;z-index:2;}
+.proj-sarr:hover{background:rgba(108,99,255,0.55);}
+.proj-sarr.left{left:10px;}
+.proj-sarr.right{right:10px;}
+.proj-sarr:disabled{opacity:0.3;cursor:not-allowed;}
+.proj-sdots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2;}
+.proj-sdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:all .2s;}
+.proj-sdot.active{background:#6c63ff;transform:scale(1.3);}
+.proj-info{padding:1.5rem;display:flex;flex-direction:column;gap:0.8rem;overflow-y:auto;max-height:90vh;}
+.proj-info-badge{display:inline-flex;align-items:center;padding:.25rem .7rem;border-radius:6px;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;width:fit-content;}
+.proj-info-title{font-weight:700;font-size:1rem;color:var(--white);line-height:1.35;}
+.proj-info-desc{font-size:.82rem;color:var(--muted);line-height:1.7;flex:1;}
+.proj-info-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.proj-info-tag{padding:.22rem .6rem;border-radius:5px;background:var(--bg3);font-size:.7rem;color:var(--muted);}
+.proj-info-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.25rem;}
+.proj-link-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .2s;}
+.proj-link-btn.primary{border:1px solid var(--border);color:var(--text);background:rgba(108,99,255,0.08);}
+.proj-link-btn.primary:hover{border-color:var(--accent);background:rgba(108,99,255,0.18);color:var(--accent2);}
+.proj-link-btn.ghost{border:1px solid var(--border);color:var(--text);}
+.proj-link-btn.ghost:hover{border-color:var(--accent);background:rgba(108,99,255,.08);}
+@media(max-width:700px){.proj-popup-layout{grid-template-columns:1fr;}.proj-slider{min-height:220px;}.proj-slider img{min-height:220px;}}
+/* Navigasi antar project */
+.proj-nav-prev,.proj-nav-next{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;background:rgba(15,16,34,0.9);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);font-size:20px;z-index:100001;transition:all .2s;display:none;}
+.proj-nav-prev{left:16px;}
+.proj-nav-next{right:16px;}
+.proj-nav-prev:hover,.proj-nav-next:hover{border-color:var(--accent);background:rgba(108,99,255,0.2);color:var(--accent2);}
+.proj-nav-prev:disabled,.proj-nav-next:disabled{opacity:0.25;cursor:not-allowed;}
+.proj-nav-counter{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(15,16,34,0.85);border:1px solid var(--border);border-radius:100px;padding:.35rem 1rem;font-size:.75rem;color:var(--muted);z-index:100001;backdrop-filter:blur(8px); display:none;}
+
+.proj-sdot-video {
+  width: 22px;
+  border-radius: 4px;
+  background: rgba(108,99,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.proj-sdot-video.active {
+  background: #6c63ff;
+  width: 22px;
+}
+ 
+
+  /* ── EDUCATION ── */
+  #education{background:var(--bg2);}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+  .edu-card{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:1.5rem;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;
+    display:flex;gap:1.25rem;align-items:flex-start;
+  }
+  .edu-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 32px rgba(108,99,255,0.12);}
+  .edu-card.featured{
+    grid-column:1/-1;border-color:rgba(108,99,255,0.4);
+    background:linear-gradient(135deg,rgba(108,99,255,0.06) 0%,var(--card) 100%);
+  }
+  .edu-card.featured::before{display:none;}
+ 
+  /* Cert thumb inside edu card */
+  .edu-cert-thumb{
+    flex-shrink:0;width:80px;height:80px;border-radius:12px;
+    overflow:hidden;border:1px solid var(--border);cursor:pointer;
+    background:var(--bg3);position:relative;
+    transition:transform 0.2s,box-shadow 0.2s;
+  }
+  .edu-card.featured .edu-cert-thumb{width:100px;height:100px;}
+  .edu-cert-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .edu-cert-thumb:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(108,99,255,0.25);}
+  .edu-cert-thumb-placeholder{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;background:rgba(108,99,255,0.08);
+  }
+ 
+  /* Edu text block */
+  .edu-content{flex:1;min-width:0;}
+  .edu-featured-label{font-size:0.68rem;font-weight:700;color:var(--accent2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.4rem;}
+  .edu-period{font-size:0.75rem;color:var(--accent3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.3rem;}
+  .edu-title{font-weight:700;color:var(--white);font-size:0.95rem;margin-bottom:0.15rem;line-height:1.3;}
+  .edu-org{font-size:0.8rem;color:var(--muted);margin-bottom:0.6rem;}
+  .edu-actions{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;}
+  .edu-pdf-btn{
+    display:inline-flex;align-items:center;gap:0.3rem;
+    padding:0.25rem 0.7rem;border-radius:100px;
+    border:1px solid rgba(108,99,255,0.3);background:rgba(108,99,255,0.08);
+    color:var(--accent2);font-size:0.68rem;font-weight:600;
+    text-decoration:none;transition:all 0.2s;white-space:nowrap;
+  }
+  .edu-pdf-btn:hover{background:rgba(108,99,255,0.2);border-color:var(--accent);color:#fff;}
+ 
+  .pub-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem;margin-top:3rem;display:flex;gap:1.5rem;align-items:flex-start;border-left:3px solid var(--accent);}
+  .pub-icon{font-size:2rem;flex-shrink:0;}
+  .pub-label{font-size:0.72rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem;}
+  .pub-title{font-weight:700;color:var(--white);font-size:0.95rem;line-height:1.5;margin-bottom:0.4rem;}
+  .pub-meta{font-size:0.8rem;color:var(--muted);}
+
+  /* ── CONTACT ── */
+  #contact{background:var(--bg);text-align:center;position:relative;overflow:hidden;}
+  #contact::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(108,99,255,0.1) 0%,transparent 70%);pointer-events:none;}
+  .contact-inner{max-width:640px;margin:0 auto;position:relative;}
+  .contact-title{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:var(--white);line-height:1.15;margin-bottom:1rem;}
+  .contact-title em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .contact-desc{color:var(--muted);margin-bottom:2.5rem;}
+  .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+  .contact-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 1.75rem;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:600;transition:all 0.2s;}
+  .contact-link.primary{background:var(--grad);color:#fff;box-shadow:0 4px 24px rgba(108,99,255,0.3);}
+  .contact-link.primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,99,255,0.5);}
+  .contact-link.ghost{border:1px solid var(--border);color:var(--text);}
+  .contact-link.ghost:hover{border-color:var(--accent);background:rgba(108,99,255,0.08);}
+
+  footer{padding:2rem 6%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);}
+
+  .fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .fade-up.visible{opacity:1;transform:none;}
+
+  @media(max-width:900px){
+    .hero-actions{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero-visual{display:flex;}
+.hero-photo-wrap img{height:380px;}
+#hero{grid-template-columns:1fr;text-align:center;padding-top:7rem;}
+    .about-layout{grid-template-columns:1fr;gap:2rem;}
+    .about-highlights{grid-template-columns:1fr 1fr;}
+    .about-heading{margin-bottom:1.75rem;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .projects-grid{grid-template-columns:1fr 1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .edu-card.featured{grid-column:auto;}
+    nav{padding:1rem 4%;}
+    .nav-links{display:none;}
+    section{padding:4rem 5%;}
+  }
+  @media(max-width:600px){
+    .about-highlights{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    footer{flex-direction:column;gap:0.5rem;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" style="display:flex;align-items:center;gap:0.75rem;">
+  <img src="image/foto_bulat.png" alt="Jihan" style="width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid #6c63ff;">
+  <span style="font-family:'DM Serif Display',serif;font-size:1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:400;">Portfolio</span>
+</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <!-- Hamburger button -->
+  <button id="nav-hamburger" onclick="toggleMobileMenu()" style="display:none;background:none;border:1px solid var(--border);border-radius:10px;padding:0.45rem 0.6rem;cursor:pointer;color:var(--text);font-size:1.2rem;line-height:1;">
+    <i class="bi bi-list"></i>
+  </button>
+</nav>
+
+<!-- Mobile menu dropdown -->
+<div id="mobile-menu" style="display:none;position:fixed;top:70px;right:4%;z-index:999;background:rgba(15,16,34,0.97);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:18px;padding:0.75rem;min-width:200px;box-shadow:0 16px 40px rgba(0,0,0,0.4);animation:zoomIn 0.2s ease;">
+  <a href="#about"        onclick="toggleMobileMenu()" class="mobile-nav-link">About</a>
+  <a href="#skills"       onclick="toggleMobileMenu()" class="mobile-nav-link">Skills</a>
+  <a href="#experience"   onclick="toggleMobileMenu()" class="mobile-nav-link">Experience</a>
+  <a href="#projects"     onclick="toggleMobileMenu()" class="mobile-nav-link">Projects</a>
+  <a href="#testimonials" onclick="toggleMobileMenu()" class="mobile-nav-link">Testimonials</a>
+  <a href="#contact"      onclick="toggleMobileMenu()" class="mobile-nav-link mobile-nav-cta">Contact</a>
+</div>
+
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span></span>Information Systems · IT · Data</div>
+    <h1 class="hero-title">Hello, I'm  <em>Jihan Hasna Iftinan</em></h1>
+    <div class="hero-location">
+      <br>
+  <i class="bi bi-geo-alt-fill"></i> Tuban, Indonesia
+</div>
+    <p class="hero-sub">
+Fresh Graduate in Information Systems passionate about transforming <strong>data into insights</strong> and <strong>ideas into digital solutions</strong>.
+Experienced in data analytics, dashboard development, and information systems to support data-driven decision-making.
+</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">UI/UX Projects</span></div>
+      <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Data Dashboards</span></div>
+      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Machine Learning</span></div>
+      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Published Journal</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo-wrap">
+      <img src="image/foto_profil.png" alt="Jihan Hasna Iftinan">
+      <div class="floating-badge"><div class="dot"></div>Available for opportunities</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-heading fade-up">
+    <div class="section-eyebrow">About Me</div>
+    <h2 class="section-title" style="margin-bottom:0;">Bridging Systems,<br>Design & Data</h2>
+  </div>
+
+  <div class="about-layout fade-up">
+    <div class="about-left">
+      <div class="about-text">
+        <p>I'm a fresh graduate in Information Systems passionate about data analytics, business intelligence, and digital innovation.</p>   
+        <p>Through internships at <strong>Pelindo Terminal Teluk Lamong</strong> and <strong>Kemenkeu KPPN Surabaya II</strong>, I developed operational dashboards, data-driven insights, and digital products that support organizational decision-making.</p>
+        <p>I love transforming data into insights and building solutions that make a real impact.</p>
+        <div class="about-tags">
+          <span class="tag">UI/UX Design</span><span class="tag">Data Analysis</span><span class="tag">Machine Learning</span>
+          <span class="tag">Dashboard Development</span><span class="tag">IT Systems</span><span class="tag">Published Researcher</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="about-skillcard">
+        <div class="about-skillcard-label">Proficiency level</div>
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Power BI / Tableau / Looker</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>SQL / Data Analysis</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Python / Google Colab</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label"><span>Figma / UI Design</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon"><img src="image/logo_upn.png" alt="UPN Logo" style="width:28px;height:28px;object-fit:contain;border-radius:7px;"></div>
+          <div><div class="highlight-title">S1 Information Systems</div><div class="highlight-desc">IPK 3,86 - UPN "Veteran" East Java, 2022 – 2026</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><img src="image/logo_bangkit.jpg" alt="Bangkit Logo" style="width:28px;height:28px;object-fit:contain;border-radius:7px;"></div>
+          <div><div class="highlight-title">Bangkit Academy 2024</div><div class="highlight-desc">Grade A - Google, Tokopedia, Gojek & Traveloka — Data Science</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><img src="image/logo_tower.webp" alt="Tower Logo" style="width:28px;height:28px;object-fit:contain;border-radius:7px;"></div>
+          <div><div class="highlight-title">App on Google Play Store</div><div class="highlight-desc">Tower Prime App — fully deployed & in use</div></div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><img src="image/logo_sinta.jpg" alt="Sinta Logo" style="width:28px;height:28px;object-fit:contain;border-radius:7px;"></div>
+          <div><div class="highlight-title">Published in Sinta 4</div><div class="highlight-desc">COBIT 2019 Framework Assessment</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-eyebrow">Skills & Tools</div>
+  <h2 class="section-title">What I Work With</h2>
+  <p class="section-desc">A combination of design, data, and development skills that let me take a project from research to deployment.</p>
+  <div class="skills-grid fade-up">
+
+    <!-- UI/UX Design -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">Tower App</div>
+            <div class="spt-tool">Figma · Mobile</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Partner App</div>
+            <div class="spt-tool">Figma · UX Research</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">SAYOOR App</div>
+            <div class="spt-tool">Figma · Health</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/partner.png" alt="Partner App Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-palette"></i>
+    </div>
+    <div class="skill-cat-title">UI/UX Design</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">Figma</span><span class="skill-pill">Canva</span><span class="skill-pill">Prototyping</span><span class="skill-pill">User Research</span><span class="skill-pill">Wireframing</span></div>
+      </div>
+    </div>
+
+    <!-- Data & Analytics -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">ICT SLA Dashboard</div>
+            <div class="spt-tool">Power BI · Excel</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">SPM Dashboard KPPN</div>
+            <div class="spt-tool">Pivot Tables · Tableau</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Monitoring Dashboard KPPN</div>
+            <div class="spt-tool">Spreadsheet · Looker</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/dashboard_skill (2).png" alt="Dashboard Skill Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-bar-chart-line-fill"></i>
+    </div>
+    <div class="skill-cat-title">Data & Analytics</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">Power BI</span><span class="skill-pill">Tableau</span><span class="skill-pill">Looker</span><span class="skill-pill">Excel</span><span class="skill-pill">SQL</span><span class="skill-pill">Google Colab</span></div>
+      </div>
+    </div>
+
+    <!-- Machine Learning -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">Bike Rental Dashboard</div>
+            <div class="spt-tool">Streamlit · Pandas</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Object Detection</div>
+            <div class="spt-tool">TensorFlow · MobileNet</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Travel Budget App</div>
+            <div class="spt-tool">Python · Bangkit</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/ml_skill.png" alt="ML Skill Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-cpu-fill"></i>
+    </div>
+    <div class="skill-cat-title">Machine Learning</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">Python</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">Pandas</span><span class="skill-pill">Matplotlib</span><span class="skill-pill">Streamlit</span></div>
+      </div>
+    </div>
+
+    <!-- Development -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">TinyTech Web</div>
+            <div class="spt-tool">HTML/CSS · Bootstrap</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Portfolio Site</div>
+            <div class="spt-tool">HTML/CSS · JS</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/dashboard_skill.png" alt="dev Skill Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+       <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-code-slash"></i>
+    </div>
+    <div class="skill-cat-title">Development</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">HTML/CSS</span><span class="skill-pill">PHP</span><span class="skill-pill">Bootstrap</span><span class="skill-pill">Visual Studio</span><span class="skill-pill">NetBeans</span></div>
+      </div>
+    </div>
+
+    <!-- Database -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">Bikestore DB</div>
+            <div class="spt-tool">SQL Server · ETL</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">COBIT 2019 Audit</div>
+            <div class="spt-tool">Oracle · Data Warehouse</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/database_skill.png" alt="Database Skill Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-database-fill"></i>
+    </div>
+    <div class="skill-cat-title">Database</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">SQL Server</span><span class="skill-pill">Oracle</span><span class="skill-pill">ETL Pipelines</span><span class="skill-pill">Data Warehouse</span></div>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="skill-category">
+      <div class="skill-preview">
+        <div class="skill-preview-text">
+          <div class="spt-item">
+            <div class="spt-name">Bangkit Presentation</div>
+            <div class="spt-tool">Public Speaking</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">ICT Audit Report</div>
+            <div class="spt-tool">Analytical Thinking</div>
+          </div>
+          <div class="spt-item">
+            <div class="spt-name">Partner App Pitch</div>
+            <div class="spt-tool">Negotiation</div>
+          </div>
+        </div>
+        <div class="skill-preview-visual">
+          <img src="image/public_speaking.jpeg" alt="Soft Skill Preview">
+        </div>
+      </div>
+      <div class="skill-body">
+        <div class="skill-header">
+    <div class="skill-cat-icon">
+        <i class="bi bi-people-fill"></i>
+    </div>
+    <div class="skill-cat-title">Soft Skills</div>
+</div>
+        <div class="skill-pills"><span class="skill-pill">Public Speaking</span><span class="skill-pill">Negotiation</span><span class="skill-pill">Analytical Thinking</span><span class="skill-pill">Presentation</span><span class="skill-pill">Data Entry</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-eyebrow">Experience</div>
+  <h2 class="section-title">Where I've Worked &<br>Led</h2>
+  <div class="timeline fade-up">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period"> Maret 2026 – Juni 2026</div>
+      <div class="timeline-title">Data Analyst Intern — Kemenkeu Program</div>
+      <div class="timeline-org">Kantor Pelayanan Pajak Negara II Surabaya</div>
+      <div class="timeline-desc">Developed data-driven dashboards for employee activity monitoring and SPM rejection analysis at KPPN Surabaya II, helping stakeholders track performance, identify process bottlenecks, and make informed decisions through interactive visualizations.</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;flex-wrap:wrap;">
+  <span class="timeline-badge"><i class="bi bi-award-fill"></i> Grade 5 — Score Excellent</span>
+  <a href="documents/Sertifikat Magang (260132000099).pdf" target="_blank" class="pdf-card" style="width:auto;height:auto;padding:0.25rem 0.5rem;flex-direction:row;gap:0.35rem;border-radius:100px;font-size:0.72rem;">
+    <i class="bi bi-file-earmark-pdf-fill" style="font-size:0.85rem;"></i>
+    <span>View Certificate</span>
+  </a>
+</div>
+<div class="certificate-section">
+  <div class="certificate-card">
+    <img src="image/sertifikat_kppn.png" alt="KPPN Certificate"
+         onclick="openModal(['image/sertifikat_kppn.png','image/kppn1.png','image/kppn2.jpeg','image/kppn3.jpeg', 'image/kppn4.jpeg'], 0)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kppn1.png" alt="KPPN1 Certificate"
+         onclick="openModal(['image/sertifikat_kppn.png','image/kppn1.png','image/kppn2.jpeg','image/kppn3.jpeg','image/kppn4.jpeg'], 1)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kppn2.jpeg" alt="KPPN2 Certificate"
+         onclick="openModal(['image/sertifikat_kppn.png','image/kppn1.png','image/kppn2.jpeg','image/kppn3.jpeg', 'image/kppn4.jpeg'], 2)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kppn3.jpeg" alt="KPPN3 Certificate"
+         onclick="openModal(['image/sertifikat_kppn.png','image/kppn1.png','image/kppn2.jpeg','image/kppn3.jpeg', 'image/kppn4.jpeg'], 3)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kppn4.jpeg" alt="KPPN4 Certificate"
+         onclick="openModal(['image/sertifikat_kppn.png','image/kppn1.png','image/kppn2.jpeg','image/kppn3.jpeg', 'image/kppn4.jpeg' ], 4)">
+  </div>
+</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period"> Januari 2025 – Juni 2025</div>
+      <div class="timeline-title">ICT Subdirectorate Intern — Magenta Program</div>
+      <div class="timeline-org">Pelindo Terminal Teluk Lamong</div>
+      <div class="timeline-desc">Designed the Tower App UI/UX (fully deployed on Google Play Store), proposed the Partner App business solution for drivers, and built ICT performance dashboards aligned with SLA metrics to support information system audits.</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;flex-wrap:wrap;">
+  <span class="timeline-badge"><i class="bi bi-award-fill"></i> Grade A — Score 90</span>
+  <a href="documents/00371-MAGENTA-BUMN24-6-25 (1).pdf" target="_blank" class="pdf-card" style="width:auto;height:auto;padding:0.25rem 0.7rem;flex-direction:row !important;gap:0.35rem;border-radius:100px;font-size:0.72rem;display:inline-flex !important;align-items:center;">
+    <i class="bi bi-file-earmark-pdf-fill" style="font-size:0.85rem;"></i>
+    <span>View Certificate</span>
+  </a>
+</div>
+  <div class="certificate-section">
+  <div class="certificate-card">
+    <img src="image/sertifikat_pelindo.png" alt="pelindo Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 0)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo7.jpeg" alt="pelindo7 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 1)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo2.jpeg" alt="pelindo2 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 2)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo3.jpeg" alt="pelindo3 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 3)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo4.jpeg" alt="pelindo4 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 4)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo5.jpeg" alt="pelindo5 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 5)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo6.jpeg" alt="pelindo6 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 6)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/pelindo1.jpeg" alt="pelindo1 Certificate"
+         onclick="openModal(['image/sertifikat_pelindo.png','image/pelindo7.jpeg','image/pelindo2.jpeg','image/pelindo3.jpeg', 'image/pelindo4.jpeg', 'image/pelindo5.jpeg', 'image/pelindo6.jpeg', 'image/pelindo1.jpeg'], 7)">
+  </div>
+</div>
+</div>
+<div class="timeline-item">
+  <div class="timeline-dot"></div>
+  <div class="timeline-period">2024</div>
+      <div class="timeline-title">Machine Learning — Bangkit Academy</div>
+      <div class="timeline-org">Led by Google, Tokopedia, Gojek & Traveloka</div>
+      <div class="timeline-desc">Completed intensive data science training, developing a travel application with a budgeting recommendation engine as a major project.</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;flex-wrap:wrap;">
+  <span class="timeline-badge"><i class="bi bi-award-fill"></i> Grade A — Score 90</span>
+  <a href="documents/[Bangkit 2024 Batch 2] Certificate - M296B4KX2069 (1) (1).pdf" target="_blank" class="pdf-card" style="width:auto;height:auto;padding:0.25rem 0.7rem;flex-direction:row !important;gap:0.35rem;border-radius:100px;font-size:0.72rem;display:inline-flex !important;align-items:center;">
+    <i class="bi bi-file-earmark-pdf-fill" style="font-size:0.85rem;"></i>
+    <span>View Certificate</span>
+  </a>
+</div>
+  <div class="certificate-section">
+  <div class="certificate-card">
+    <img src="image/sertifikat_bangkit.png" alt="bangkit Certificate"
+         onclick="openModal(['image/sertifikat_bangkit.png','image/bangkit1.png','image/bangkit2.png',], 0)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/bangkit1.png" alt="bangkit1 Certificate"
+         onclick="openModal(['image/sertifikat_bangkit.png','image/bangkit1.png','image/bangkit2.png'], 1)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/bangkit2.png" alt="bangkit2 Certificate"
+         onclick="openModal(['image/sertifikat_bangkit.png','image/bangkit1.png','image/bangkit2.png'], 2)">
+  </div>
+</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2023 – 2024</div>
+      <div class="timeline-title">Sales Data Analyst</div>
+      <div class="timeline-org">StudentsXCEOs</div>
+      <div class="timeline-desc">Managed sales data for 50+ monthly transactions using Microsoft Excel, with automated formulas for profit calculations, margin analysis, and trend reporting.</div>
+      <div class="certificate-section">
+  <div class="certificate-card">
+    <img src="image/sxc1.jpg" alt="sxc Certificate"
+         onclick="openModal(['image/sxc1.jpg', 'image/sxc1.jpeg'], 0)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/sxc1.jpeg" alt="sxc1 Certificate"
+         onclick="openModal(['image/sxc1.jpg', 'image/sxc1.jpeg'], 1)">
+  </div>
+</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2023 – Juni 2025</div>
+      <div class="timeline-title">General Treasurer 1</div>
+      <div class="timeline-org">Kasatu Regional Organization, UPN "Veteran" East Java</div>
+      <div class="timeline-desc">Managing financial records and treasury operations for the regional student organization.</div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;flex-wrap:wrap;">
+  <a href="documents/kasatu_sertifikat (1).pdf" target="_blank" class="pdf-card" style="width:auto;height:auto;padding:0.25rem 0.7rem;flex-direction:row !important;gap:0.35rem;border-radius:100px;font-size:0.72rem;display:inline-flex !important;align-items:center;">
+    <i class="bi bi-file-earmark-pdf-fill" style="font-size:0.85rem;"></i>
+    <span>View Certificate</span>
+  </a>
+</div>
+  <div class="certificate-section">
+  <div class="certificate-card">
+    <img src="image/kasatu1.jpeg" alt="bangkit Certificate"
+         onclick="openModal(['image/kasatu1.jpeg','image/kasatu2.jpeg','image/kasatu3.jpeg',], 0)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kasatu2.jpeg" alt="bangkit1 Certificate"
+         onclick="openModal(['image/kasatu1.jpeg','image/kasatu2.jpeg','image/kasatu3.jpeg'], 1)">
+  </div>
+  <div class="certificate-card">
+    <img src="image/kasatu3.jpeg" alt="bangkit2 Certificate"
+         onclick="openModal(['image/kasatu1.jpeg','image/kasatu2.jpeg','image/kasatu3.jpeg'], 2)">
+  </div>
+</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2023 – Juni 2023</div>
+      <div class="timeline-title">Staff of Data</div>
+      <div class="timeline-org">Information System Community, UPN "Veteran" East Java</div>
+      <div class="timeline-desc">Handling data management and documentation for the Information Systems student community.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="imageModal" class="modal" onclick="handleModalClick(event)">
+  <span class="close" onclick="closeModal()">✕</span>
+  <div class="modal-box">
+    <img class="modal-content" id="modalImage">
+    <div class="modal-nav">
+      <button class="modal-arrow" id="prevBtn" onclick="changeSlide(-1)">&#8592;</button>
+      <div class="modal-dots" id="modalDots"></div>
+      <button class="modal-arrow" id="nextBtn" onclick="changeSlide(1)">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="section-eyebrow">Projects</div>
+  <h2 class="section-title">Selected Work</h2>
+  <p class="section-desc">From deployed mobile apps to ML models and data dashboards — here's what I've built.</p>
+  <div class="projects-filter">
+    <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('uiux',this)">UI/UX</button>
+    <button class="filter-btn" onclick="filterProjects('ml',this)">Machine Learning</button>
+    <button class="filter-btn" onclick="filterProjects('data',this)">Data & Dashboards</button>
+  </div>
+  <div class="projects-grid fade-up" id="projects-grid">
+    <div class="project-card" data-cat="ml">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/siloam_project1.png" alt="MySiloam Sentiment Analysis Dashboard">
+        <span class="project-type-badge badge-ml">Research</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">MySiloam Sentiment Analysis Dashboard</div>
+
+        <div class="project-desc">
+            Developed a web-based dashboard using Flask to analyze user reviews of the MySiloam application. Combined BERTopic and SVM to identify service aspects and classify sentiments, providing actionable insights from 1,699 Indonesian healthcare app reviews.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Flask</span>
+            <span class="project-tag">BERTopic</span>
+            <span class="project-tag">SVM</span>
+        </div>
+    </div>
+</div>
+<div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/dashboard_spm.png" alt="SPM Rejection Analysis Dashboard">
+        <span class="project-type-badge badge-data">Dashboard</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">SPM Rejection Analysis Dashboard</div>
+
+        <div class="project-desc">
+            Developed interactive dashboards in Excel and Google Looker Studio to analyze 2025 SPM rejection data. Helping KPPN Surabaya II identify rejection patterns and improve treasury service quality.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Tableau</span>
+            <span class="project-tag">Excel</span>
+            <span class="project-tag">Data Analysis</span>
+        </div>
+    </div>
+</div>
+<div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/dashboard_agenda.png" alt="Operational Activity Monitoring Dashboard">
+        <span class="project-type-badge badge-data">Dashboard</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">Operational Activity Monitoring Dashboard</div>
+
+        <div class="project-desc">
+            Developed a real-time operational monitoring dashboard using Google Looker Studio and Google Sheets, enabling KPPN Surabaya II to track activities, monitor task completion, and streamline reporting across multiple divisions.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Looker Studio</span>
+            <span class="project-tag">Google Sheets</span>
+        </div>
+    </div>
+</div>
+    <div class="project-card" data-cat="data"><div class="project-thumb project-thumb--img"><img src="image/lapkin_ttl.png" alt="Tower App"><span class="project-type-badge badge-data">Data</span></div><div class="project-body"><div class="project-title">ICT SLA Performance Dashboard</div><div class="project-desc">Power BI dashboard visualizing ICT ticket status, SLA compliance, resolution time, and monthly trends. Data cleaned via Google Colab from Excel source data.</div><div class="project-tags"><span class="project-tag">Power BI</span><span class="project-tag">Google Colab</span><span class="project-tag">SLA Metrics</span></div></div></div>
+    <div class="project-card" data-cat="uiux"><div class="project-thumb project-thumb--img"><img src="image/towerapp_project.png" alt="Tower App"><span class="project-type-badge badge-uiux">UI/UX</span></div><div class="project-body"><div class="project-title">Tower App — Pelindo Teluk Lamong</div><div class="project-desc">Designed UI/UX for an operational tool supporting on-site staff at Pelindo Terminal. The design is live on the Google Play Store and actively used by operational workers.</div><div class="project-tags"><span class="project-tag">Figma</span><span class="project-tag">Mobile App</span><span class="project-tag">Deployed</span></div></div></div>
+    <div class="project-card" data-cat="uiux"><div class="project-thumb project-thumb--img"><img src="image/partner.png" alt="Tower App"><span class="project-type-badge badge-uiux">UI/UX</span></div><div class="project-body"><div class="project-title">Partner App — Pelindo Teluk Lamong</div><div class="project-desc">Designed UI/UX for a driver-facing partner application that manages requests, approvals, and operational information with clear navigation and efficient workflows.</div><div class="project-tags"><span class="project-tag">Figma</span><span class="project-tag">Business Solution</span><span class="project-tag">UX Research</span></div></div></div>
+<div class="project-card" data-cat="ml">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/bangkit1.png" alt="Voyageur Travel Recommendation App">
+        <span class="project-type-badge badge-ml">ML App</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">Voyageur — Smart Travel Recommendation App</div>
+
+        <div class="project-desc">
+            Developed a machine learning-powered travel planning application that recommends nearby tourist destinations based on user preferences, budget, and location. The app also supports collaborative trip planning through group voting on destinations, schedules, and activities.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Machine Learning</span>
+            <span class="project-tag">Travel Recommendation</span>
+            <span class="project-tag">Mobile App</span>
+        </div>
+    </div>
+</div>
+<div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/database_skill.png" alt="AdventureWorks Data Warehouse Dashboard">
+        <span class="project-type-badge badge-data">Data Warehouse</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">AdventureWorks Data Warehouse Dashboard</div>
+
+        <div class="project-desc">
+            Developed an ETL pipeline using Python and SQL to transform and integrate data into a centralized data warehouse. Built an interactive dashboard for business analysis and data-driven decision-making using the AdventureWorks dataset.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">SQL</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">ETL</span>
+            <span class="project-tag">Data Warehouse</span>
+        </div>
+    </div>
+</div>
+    <div class="project-card" data-cat="uiux"><div class="project-thumb project-thumb--img"><img src="image/sayur_app.png" alt="Tower App"><span class="project-type-badge badge-uiux">UI/UX</span></div><div class="project-body"><div class="project-title">SAYOOR App</div><div class="project-desc">An app connecting students away from home to fresh vegetables, raising awareness of healthy living. Designed for accessibility and ease of use in Figma.</div><div class="project-tags"><span class="project-tag">Figma</span><span class="project-tag">Mobile App</span><span class="project-tag">Health Tech</span></div></div></div>
+    <div class="project-card" data-cat="uiux"><div class="project-thumb project-thumb--img"><img src="image/tinytech.png" alt="Tower App"><span class="project-type-badge badge-uiux">UI/UX</span></div><div class="project-body"><div class="project-title">TinyTech Web</div><div class="project-desc">An interactive coding learning app for children, designed with an engaging, colorful UI in Figma that makes programming accessible from an early age.</div><div class="project-tags"><span class="project-tag">Figma</span><span class="project-tag">EdTech</span><span class="project-tag">Kids UI</span></div></div></div>
+    <div class="project-card" data-cat="ml"><div class="project-thumb project-thumb--img"><img src="image/bike_rental1.png" alt="Tower App"><span class="project-type-badge badge-ml">ML</span></div><div class="project-body"><div class="project-title">Bike Rental Dashboard</div><div class="project-desc">Interactive Streamlit dashboard showing bike rental trends with weather and location filters. Built with Pandas, Matplotlib, and Google Colab for data processing.</div><div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Streamlit</span><span class="project-tag">Pandas</span></div></div></div>
+    <div class="project-card" data-cat="ml"><div class="project-thumb project-thumb--img"><img src="image/object_detection.png" alt="Tower App"><span class="project-type-badge badge-ml">ML</span></div><div class="project-body"><div class="project-title">Object Detection Tool</div><div class="project-desc">Web-based real-time object classifier using TensorFlow and MobileNet, trained to recognize Rock, Paper, Scissors, Lizard, and Spock from live webcam input.</div><div class="project-tags"><span class="project-tag">TensorFlow</span><span class="project-tag">Transfer Learning</span><span class="project-tag">Web AI</span></div></div></div>
+    <div class="project-card" data-cat="data"><div class="project-thumb project-thumb--img"><img src="image/covid_dashboard.png" alt="Tower App"><span class="project-type-badge badge-data">Data</span></div><div class="project-body"><div class="project-title">COVID-19 Indonesia Dashboard</div><div class="project-desc">Tableau dashboard with comprehensive COVID statistics, identifying 2022 as the peak year, visualizing recovery trends and regional impact for public health insight.</div><div class="project-tags"><span class="project-tag">Tableau</span><span class="project-tag">Public Health</span><span class="project-tag">Data Viz</span></div></div></div>
+    <div class="project-card" data-cat="data"><div class="project-thumb project-thumb--img"><img src="image/bikestore.png" alt="Tower App"><span class="project-type-badge badge-data">Data</span></div><div class="project-body"><div class="project-title">Bikestore Sales Dashboard</div><div class="project-desc">SQL + Excel dashboard highlighting top sales reps, highest-spending customers, and best-selling products with pivot tables and revenue trend charts.</div><div class="project-tags"><span class="project-tag">SQL</span><span class="project-tag">Excel</span><span class="project-tag">Pivot Tables</span></div></div></div>
+    <div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/techfunding.png" alt="Tech Funding Dashboard">
+        <span class="project-type-badge badge-data">Dashboard</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">US Tech Funding Dashboard</div>
+
+        <div class="project-desc">
+            Developed a Power BI dashboard to analyze funding trends among US technology companies, revealing investor preferences for B2B Software, Cloud Computing, and AI sectors. Data was cleaned and processed using Jupyter Notebook to ensure accurate and actionable insights.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Power BI</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Jupyter</span>
+        </div>
+    </div>
+</div>
+<div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/infografis_5g.png" alt="5G Network Development Infographic">
+        <span class="project-type-badge badge-data">DATA</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">Indonesia 5G Network Development Infographic</div>
+
+        <div class="project-desc">
+            Designed a data-driven infographic visualizing Indonesia's 5G network development, adoption trends, coverage distribution, and future opportunities. Transformed complex telecommunications data into clear and engaging visual insights for public audiences.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Data Visualization</span>
+            <span class="project-tag">Infographic Design</span>
+            <span class="project-tag">Research</span>
+        </div>
+    </div>
+</div>
+<div class="project-card" data-cat="data">
+    <div class="project-thumb project-thumb--img">
+        <img src="image/infografis_siber.png" alt="Cybersecurity Awareness Infographic">
+        <span class="project-type-badge badge-data">DATA</span>
+    </div>
+
+    <div class="project-body">
+        <div class="project-title">Cybersecurity Awareness Infographic</div>
+
+        <div class="project-desc">
+            Designed a data-driven infographic highlighting cybersecurity threats, data breach trends, and online safety practices. Transformed complex cyber risk data into engaging visual insights to raise public awareness of digital security.
+        </div>
+
+        <div class="project-tags">
+            <span class="project-tag">Data Visualization</span>
+            <span class="project-tag">Cybersecurity</span>
+            <span class="project-tag">Infographic Design</span>
+        </div>
+    </div>
+</div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-eyebrow">Education & Research</div>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-grid fade-up">
+ 
+    <!-- Featured: Main Degree -->
+    <div class="edu-card featured">
+      <div class="edu-cert-thumb" onclick="openModal(['image/logo_upn.png'],0)">
+        <img src="image/logo_upn.png" alt="UPN">
+      </div>
+      <div class="edu-content">
+        <div class="edu-featured-label">★ Main Education</div>
+        <div class="edu-period">Aug 2022 – 2026</div>
+        <div class="edu-title">S1 Information Systems</div>
+        <div class="edu-org">University of Pembangunan Nasional "Veteran" East Java</div>
+        <div class="edu-actions">
+          <span style="font-size:0.72rem;color:var(--accent3);font-weight:600;">GPA 3.86 / 4.00</span>
+          <a href="https://drive.google.com/file/d/1MHNm_Qf6zALu8Z_flhzcnkNrwTNqPe2g/view?usp=sharing" target="_blank" class="edu-pdf-btn">
+            <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Junior Web Programming -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logo_bnsp.png" alt="BNSP Junior Web Certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2026</div>
+        <div class="edu-title">Junior Web Programmer </div>
+        <div class="edu-org">Badan Nasional Sertifikasi Profesi</div>
+        <div class="edu-actions">
+          <a href="documents/surat keterangan bnsp.pdf" target="_blank" class="edu-pdf-btn">
+            <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+          </a>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Bangkit -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logo_bangkit.jpg" alt="Bangkit Certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2024</div>
+        <div class="edu-title">Machine Learning — Bangkit Academy</div>
+        <div class="edu-org">Google, Tokopedia, Gojek & Traveloka</div>
+        <div class="edu-actions">
+          <a href="documents/[Bangkit 2024 Batch 2] Certificate - M296B4KX2069 (1) (1).pdf" target="_blank" class="edu-pdf-btn">
+            <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+          </a>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Digital Skola -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logo_digitalschola.jpg" alt="digitasl schola certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2024</div>
+        <div class="edu-title">Data Entry Class</div>
+        <div class="edu-org">Digital Skola</div>
+        <div class="edu-actions">
+  <a href="https://drive.google.com/file/d/1ZGDstw6-Kjkwz9n520M-2HcNw-qxK_0J/view?usp=sharing"
+     target="_blank"
+     class="edu-pdf-btn">
+    <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+  </a>
+</div>
+      </div>
+    </div>
+ 
+    <!-- start up campuss -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logo_startupcampuss.jpg" alt="startup campuss certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2024</div>
+        <div class="edu-title">Data Science</div>
+        <div class="edu-org">Startup Campus</div>
+        <div class="edu-actions">
+  <a href="https://drive.google.com/file/d/1HsZyFhpi2kPGOteO3qX2r2HUtqNuyt9s/view?usp=sharing"
+     target="_blank"
+     class="edu-pdf-btn">
+    <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+  </a>
+</div>
+      </div>
+    </div>
+ 
+    <!-- Google IT Support -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logocoursera.png" alt="coursera certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2023</div>
+        <div class="edu-title">IT Support</div>
+        <div class="edu-org">Google / Coursera</div>
+        <div class="edu-actions">
+  <a href="https://drive.google.com/file/d/1g41fsECU5KrmGFParYAm4uOVO_YfQZG6/view?usp=sharing"
+     target="_blank"
+     class="edu-pdf-btn">
+    <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+  </a>
+</div>
+      </div>
+    </div>
+ 
+    <!-- Coding Studio -->
+    <div class="edu-card">
+      <div class="edu-cert-thumb" >
+        <img src="image/logo_codingstudio.jpg" alt="coding studio certificate">
+      </div>
+      <div class="edu-content">
+        <div class="edu-period">2024</div>
+        <div class="edu-title">Fundamental Excel</div>
+        <div class="edu-org">Coding Studio</div>
+        <div class="edu-actions">
+  <a href="https://drive.google.com/file/d/1ODORprgWS1AkecWBkEnsEby6HMGHH1nn/view?usp=sharing"
+     target="_blank"
+     class="edu-pdf-btn">
+    <i class="bi bi-file-earmark-pdf-fill"></i> View Certificate
+  </a>
+</div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <div style="margin-top:3rem;" class="fade-up">
+  <div class="section-eyebrow">Published Research</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;">
+
+    <!-- Paper 1 -->
+    <div style="display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;background:var(--card);border-radius:20px;border:1px solid var(--border);border-left:3px solid var(--accent);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(108,99,255,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="flex-shrink:0;width:42px;height:42px;border-radius:12px;background:rgba(108,99,255,0.12);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+        <i class="bi bi-journal-text" style="font-size:1.2rem;color:var(--accent2);"></i>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span style="font-size:0.68rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:0.1em;">Sinta 4</span>
+          <span style="width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block;"></span>
+          <span style="font-size:0.68rem;color:var(--muted);">2026</span>
+        </div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;line-height:1.5;margin-bottom:0.35rem;">Analisis Sentimen Multi-Aspek pada Ulasan Aplikasi MySiloam Menggunakan Pipeline BERTopic dengan Perbandingan Algoritma Clustering</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;"> INFORMASI (Jurnal Informatika dan Sistem Informasi) - thesis research</div>
+        <a href="https://doi.org/10.37424/informasi.v18i1.556" target="_blank" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;border-radius:100px;border:1px solid rgba(108,99,255,0.3);background:rgba(108,99,255,0.08);color:var(--accent2);font-size:0.72rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(108,99,255,0.2)';this.style.borderColor='var(--accent)';this.style.color='#fff'" onmouseout="this.style.background='rgba(108,99,255,0.08)';this.style.borderColor='rgba(108,99,255,0.3)';this.style.color='var(--accent2)'">
+          <i class="bi bi-box-arrow-up-right"></i> View DOI
+        </a>
+      </div>
+    </div>
+
+<!-- Paper 2 -->
+    <div style="display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;background:var(--card);border-radius:20px;border:1px solid var(--border);border-left:3px solid #a78bfa;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(167,139,250,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="flex-shrink:0;width:42px;height:42px;border-radius:12px;background:rgba(167,139,250,0.1);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+        <i class="bi bi-mortarboard" style="font-size:1.2rem;color:#a78bfa;"></i>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span style="font-size:0.68rem;font-weight:700;color:#a78bfa;text-transform:uppercase;letter-spacing:0.1em;">Conference</span>
+          <span style="width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block;"></span>
+          <span style="font-size:0.68rem;color:var(--muted);">2026</span>
+        </div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;line-height:1.5;margin-bottom:0.35rem;">Comparative Sentiment Analysis of OSS Indonesia Reviews for Digital Economy Using SVM and NAIVE BAYES</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;">Sinergy (Scholars International Conference on Research and Global Youth) — Sentiment Analysis of OSS Application</div>
+        <a href="https://conference.unita.ac.id/index.php/proceeding-of-sinergy/article/view/700" target="_blank" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;border-radius:100px;border:1px solid rgba(167,139,250,0.3);background:rgba(167,139,250,0.08);color:#a78bfa;font-size:0.72rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(167,139,250,0.2)';this.style.color='#fff'" onmouseout="this.style.background='rgba(167,139,250,0.08)';this.style.color='#a78bfa'">
+          <i class="bi bi-box-arrow-up-right"></i> View DOI
+        </a>
+      </div>
+    </div>
+
+    <!-- Paper 3 -->
+    <div style="display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;background:var(--card);border-radius:20px;border:1px solid var(--border);border-left:3px solid var(--accent3);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(56,189,248,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="flex-shrink:0;width:42px;height:42px;border-radius:12px;background:rgba(56,189,248,0.1);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+        <i class="bi bi-file-earmark-text" style="font-size:1.2rem;color:var(--accent3);"></i>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span style="font-size:0.68rem;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:0.1em;">Sinta 4</span>
+          <span style="width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block;"></span>
+          <span style="font-size:0.68rem;color:var(--muted);">2024</span>
+        </div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;line-height:1.5;margin-bottom:0.35rem;">Peran Mahasiswa Kuliah Kerja Nyata UPN “Veteran” Jawa Timur Dalam Meningkatkan Kesejahteraan Masyarakat di Kelurahan Lidah Wetan</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;">PESHUM: Jurnal Pendidikan, Sosial, dan Humaniora —  The Thematic Community Service Program (KKN) </div>
+        <a href="https://doi.org/10.56799/peshum.v4i6.11064" target="_blank" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;border-radius:100px;border:1px solid rgba(56,189,248,0.3);background:rgba(56,189,248,0.08);color:var(--accent3);font-size:0.72rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(56,189,248,0.2)';this.style.color='#fff'" onmouseout="this.style.background='rgba(56,189,248,0.08)';this.style.color='var(--accent3)'">
+          <i class="bi bi-box-arrow-up-right"></i> View DOI
+        </a>
+      </div>
+    </div>
+
+    <!-- Paper 4 -->
+    <div style="display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem;background:var(--card);border-radius:20px;border:1px solid var(--border);border-left:3px solid var(--accent3);transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 32px rgba(56,189,248,0.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="flex-shrink:0;width:42px;height:42px;border-radius:12px;background:rgba(56,189,248,0.1);display:flex;align-items:center;justify-content:center;margin-top:2px;">
+        <i class="bi bi-file-earmark-text" style="font-size:1.2rem;color:var(--accent3);"></i>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span style="font-size:0.68rem;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:0.1em;">Sinta 4</span>
+          <span style="width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block;"></span>
+          <span style="font-size:0.68rem;color:var(--muted);">2023</span>
+        </div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;line-height:1.5;margin-bottom:0.35rem;">Penilaian Penggunaan Framework COBIT 2019 dalam Pengelolaan Teknologi Informasi Pada Institusi Perguruan Tinggi</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.75rem;">Bulletin of Computer Science Research —  Audit Information System With COBIT 2019 (Literature Review) </div>
+        <a href="https://doi.org/10.47065/bulletincsr.v4i1.314" target="_blank" style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;border-radius:100px;border:1px solid rgba(56,189,248,0.3);background:rgba(56,189,248,0.08);color:var(--accent3);font-size:0.72rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(56,189,248,0.2)';this.style.color='#fff'" onmouseout="this.style.background='rgba(56,189,248,0.08)';this.style.color='var(--accent3)'">
+          <i class="bi bi-box-arrow-up-right"></i> View DOI
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</section>
+
+<button class="proj-nav-prev" id="projNavPrev" onclick="navigateProject(-1)">&#8592;</button>
+<button class="proj-nav-next" id="projNavNext" onclick="navigateProject(1)">&#8594;</button>
+<div class="proj-nav-counter" id="projNavCounter">1 / 15</div>
+
+<!-- Project Detail Popup -->
+<div id="projOverlay" class="proj-overlay" onclick="closeProjPopup(event)">
+  <div class="proj-popup">
+    <div class="proj-close" onclick="closeProjPopupDirect()">✕</div>
+    <div class="proj-popup-layout">
+      <div class="proj-slider">
+        <img id="projSlideImg" src="" alt="Project screenshot">
+        <button class="proj-sarr left" id="projPrev" onclick="projSlide(-1)">&#8592;</button>
+        <button class="proj-sarr right" id="projNext" onclick="projSlide(1)">&#8594;</button>
+        <div class="proj-sdots" id="projDots"></div>
+      </div>
+      <div class="proj-info">
+        <div id="projBadge" class="proj-info-badge"></div>
+        <div id="projTitle" class="proj-info-title"></div>
+        <div id="projDesc" class="proj-info-desc"></div>
+        <div id="projTags" class="proj-info-tags"></div>
+        <div id="projLinks" class="proj-info-links"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" style="background:var(--bg);padding:6rem 6%;">
+  <div class="section-eyebrow">Testimonials</div>
+  <h2 class="section-title">What People Say</h2>
+  <p class="section-desc">Colleagues and collaborators who have worked with me.</p>
+
+  <div id="testimonial-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;">
+    <div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;">
+      <i class="bi bi-hourglass-split" style="font-size:2rem;"></i>
+      <p style="margin-top:0.5rem;font-size:0.85rem;">Loading testimonials...</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;">
+    <button id="btn-leave-testi" onclick="openTestiModal()"
+      style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--grad);color:#fff;border:none;border-radius:100px;font-size:0.9rem;font-weight:600;cursor:pointer;font-family:inherit;">
+      <i class="bi bi-chat-quote-fill"></i> Leave a Testimonial
+    </button>
+  </div>
+</section>
+
+<!-- Modal Testimonial -->
+<div id="testi-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:99999;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:24px;width:100%;max-width:520px;padding:2rem;position:relative;animation:zoomIn .25s ease;max-height:90vh;overflow-y:auto;">
+    
+    <!-- Close button -->
+    <button onclick="closeTestiModal()" style="position:absolute;top:14px;right:14px;width:36px;height:36px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);font-size:16px;line-height:1;">✕</button>
+
+    <h3 style="color:var(--white);font-size:1rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;">
+      <i class="bi bi-chat-quote" style="color:var(--accent2);"></i> Share Your Experience
+    </h3>
+
+    <div style="display:flex;flex-direction:column;gap:0.85rem;">
+      <input id="ti-name" type="text" placeholder="Your Name *" maxlength="60"
+        style="padding:0.75rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:0.875rem;outline:none;transition:border-color 0.2s;width:100%;box-sizing:border-box;"
+        onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      <input id="ti-role" type="text" placeholder="Role / Position *" maxlength="80"
+        style="padding:0.75rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:0.875rem;outline:none;transition:border-color 0.2s;width:100%;box-sizing:border-box;"
+        onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      <input id="ti-org" type="text" placeholder="Organization / Institution *" maxlength="100"
+        style="padding:0.75rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:0.875rem;outline:none;transition:border-color 0.2s;width:100%;box-sizing:border-box;"
+        onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      <textarea id="ti-msg" placeholder="Your testimonial message... *" rows="4" maxlength="400"
+        style="padding:0.75rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:inherit;font-size:0.875rem;outline:none;resize:vertical;transition:border-color 0.2s;width:100%;box-sizing:border-box;"
+        onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+
+      <div style="background:var(--bg3);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">How would you rate your experience?</span>
+        <div style="display:flex;align-items:center;gap:0.35rem;">
+          <span id="star-1" onclick="setRating(1)" onmouseover="hoverRating(1)" onmouseout="resetHover()" style="font-size:2rem;cursor:pointer;transition:transform 0.15s;color:#3d3f5c;" title="Poor">★</span>
+          <span id="star-2" onclick="setRating(2)" onmouseover="hoverRating(2)" onmouseout="resetHover()" style="font-size:2rem;cursor:pointer;transition:transform 0.15s;color:#3d3f5c;" title="Fair">★</span>
+          <span id="star-3" onclick="setRating(3)" onmouseover="hoverRating(3)" onmouseout="resetHover()" style="font-size:2rem;cursor:pointer;transition:transform 0.15s;color:#3d3f5c;" title="Good">★</span>
+          <span id="star-4" onclick="setRating(4)" onmouseover="hoverRating(4)" onmouseout="resetHover()" style="font-size:2rem;cursor:pointer;transition:transform 0.15s;color:#3d3f5c;" title="Very Good">★</span>
+          <span id="star-5" onclick="setRating(5)" onmouseover="hoverRating(5)" onmouseout="resetHover()" style="font-size:2rem;cursor:pointer;transition:transform 0.15s;color:#3d3f5c;" title="Excellent">★</span>
+          <span id="rating-label" style="font-size:0.82rem;color:var(--muted);margin-left:0.5rem;">Click to rate</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.75rem;margin-top:0.25rem;">
+        <button onclick="submitTestimonial()"
+          style="flex:1;padding:0.75rem;background:var(--grad);color:#fff;border:none;border-radius:12px;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity 0.2s;"
+          onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          <i class="bi bi-send-fill"></i> Submit
+        </button>
+        <button onclick="closeTestiModal()"
+          style="padding:0.75rem 1.25rem;background:none;color:var(--muted);border:1px solid var(--border);border-radius:12px;font-size:0.875rem;cursor:pointer;font-family:inherit;transition:all 0.2s;"
+          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
+          Cancel
+        </button>
+      </div>
+      <div id="testi-msg" style="display:none;text-align:center;font-size:0.82rem;padding:0.75rem;border-radius:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow" style="justify-content:center;">Let's Connect</div>
+    <h2 class="contact-title">Got a project or<br><em>opportunity</em> in mind?</h2>
+    <p class="contact-desc">I'm open to internships, freelance work, and collaborations. Whether it's UI/UX, data dashboards, or ML — let's talk.</p>
+    <div class="contact-links">
+  <a href="https://mail.google.com/mail/?view=cm&to=jihanhiftinan.0110@gmail.com" 
+   target="_blank" 
+   class="contact-link primary">
+  <i class="bi bi-envelope-fill"></i> Send an Email
+</a>
+  <a href="https://www.linkedin.com/in/jihanhasna0110" target="_blank" class="contact-link ghost">
+    <i class="bi bi-linkedin"></i> LinkedIn
+  </a>
+  <a href="https://github.com/jihanhasna0110" target="_blank" class="contact-link ghost">
+    <i class="bi bi-github"></i> GitHub
+  </a>
+</div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Jihan Hasna Iftinan. All rights reserved.</span>
+  <span>Built with 💜 — Information Systems · East Java, ID</span>
+</footer>
+
+<script>
+  // Fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);} });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+  // Project filter
+  function filterProjects(cat,btn){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card=>{
+      card.style.display=(cat==='all'||card.dataset.cat===cat)?'flex':'none';
+    });
+  }
+
+  // Navbar scroll
+  const sections=document.querySelectorAll('section[id]');
+  const navLinks=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',()=>{
+    let current='';
+    sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id;});
+    navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--text)':'';});
+  });
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const isOpen = menu.style.display === 'flex' || menu.style.display === 'block';
+  menu.style.display = isOpen ? 'none' : 'block';
+}
+
+// Tutup mobile menu saat ESC ditekan
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const menu = document.getElementById('mobile-menu');
+    if (menu.style.display === 'flex') toggleMobileMenu();
+  }
+});
+
+  // ── MODAL SLIDER ──
+  let slideImages = [];
+  let currentSlide = 0;
+
+  function openModal(images, startIndex) {
+    if (typeof images === 'string') images = [images];
+    slideImages = images;
+    currentSlide = startIndex || 0;
+    document.getElementById('imageModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    renderSlide();
+    renderDots();
+  }
+
+  function closeModal(){
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function handleModalClick(e){
+    if(e.target === document.getElementById('imageModal')) closeModal();
+  }
+
+  function renderSlide(){
+    document.getElementById('modalImage').src = slideImages[currentSlide];
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === slideImages.length - 1;
+    document.querySelectorAll('.modal-dot').forEach((d,i)=>{
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function renderDots(){
+    const container = document.getElementById('modalDots');
+    container.innerHTML = slideImages.map((_,i)=>
+      `<div class="modal-dot ${i===currentSlide?'active':''}" onclick="goToSlide(${i})"></div>`
+    ).join('');
+  }
+
+  function changeSlide(dir){
+    currentSlide = Math.max(0, Math.min(slideImages.length - 1, currentSlide + dir));
+    renderSlide();
+  }
+
+  function goToSlide(i){
+    currentSlide = i;
+    renderSlide();
+  }
+
+  document.addEventListener('keydown', e=>{
+    if(!document.getElementById('imageModal').classList.contains('active')) return;
+    if(e.key==='ArrowLeft') changeSlide(-1);
+    if(e.key==='ArrowRight') changeSlide(1);
+    if(e.key==='Escape') closeModal();
+  });
+
+  // ── PROJECT POPUP ──
+let projImages = [], projIdx = 0;
+
+const projData = {
+  "MySiloam Sentiment Analysis Dashboard": {
+    images: ["image/siloam_project1.png" ],
+    video: "video/mysiloamproject.mp4",
+    cat: "Machine Learning", catClass: "badge-ml",
+    desc: "Built a Flask-based web dashboard to perform aspect-based sentiment analysis on 1,699 Google Play reviews of the MySiloam healthcare app. Used BERTopic for topic modeling to discover 3 key service aspects (Medical Features, Service, App Technicality), then trained 6 SVM One-vs-One classifiers per aspect achieving up to 93% accuracy. The dashboard allows real-time input analysis and visual insight into user satisfaction trends.",
+    tags: ["Python","Flask","BERTopic","SVM","NLP","Sentiment Analysis"],
+    links: [
+      {label:"View on GitHub", url:"https://github.com/jihanhasna0110/Skripsi-Analisis-Sentimen-Multi_Aspek-Pipeline_Clustering_BERTopic", icon:"bi-github", type:"primary"},
+    ]
+  },
+  "SPM Rejection Analysis Dashboard": {
+    images: ["image/dashboard_spm.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Developed interactive dashboards using Microsoft Excel and Google Looker Studio to analyze SPM (Surat Perintah Membayar) rejection data throughout 2025 at KPPN Surabaya II. The dashboard visualizes rejection patterns by satker, error type, and time period, enabling treasury officers to proactively address recurring issues and improve disbursement accuracy.",
+    tags: ["Looker Studio","Excel","Data Analysis","Treasury"],
+    links: [
+      {label:"View on Tableau", url:"https://public.tableau.com/app/profile/jihan.hasna.iftinan/viz/DASHBOARDPENOLAKANSPMKPPNSBY2/Dashboard1?publish=yes", icon:"bi-graph-up-arrow", type:"primary"}
+    ]
+  },
+  "Operational Activity Monitoring Dashboard": {
+    images: ["image/dashboard_agenda.png",  "image/dashboard_permintaan_agenda.png" ],
+    cat: "Data", catClass: "badge-data",
+    desc: "Designed and deployed a real-time activity monitoring dashboard integrated with Google Sheets as the data source and Google Looker Studio as the visualization layer. The system enables KPPN Surabaya II staff and management to track daily task completion, monitor division-level performance, and generate automated periodic reports — reducing manual reporting effort significantly.",
+    tags: ["Looker Studio","Google Sheets","Automation","Monitoring"],
+    links: [
+      {label:"View on Looker Studio", url:"https://datastudio.google.com/u/0/reporting/0e5eba98-939f-4a8c-8cc3-9738bac53d28/page/rHMvF", icon:"bi-speedometer2", type:"primary"}
+    ]
+  },
+  "ICT SLA Performance Dashboard": {
+    images: ["image/lapkin_ttl.png"],
+    video: "video/running project lapkin ttl.mp4",
+    cat: "Data", catClass: "badge-data",
+    desc: "Created a comprehensive Power BI dashboard during internship at Pelindo Terminal Teluk Lamong to monitor ICT helpdesk performance. Visualizes ticket volume, SLA compliance rate, resolution time distribution, and monthly trend analysis. Raw data was extracted from Excel and pre-processed using Google Colab (Python/Pandas) before being loaded into Power BI for interactive reporting.",
+    tags: ["Power BI","Python","Google Colab","SLA","ICT Audit"],
+    links: [
+    ]
+  },
+  "Tower App — Pelindo Teluk Lamong": {
+    images: ["image/towerpopup.png"],
+    video: "video/towerapp.mp4",
+    cat: "UI/UX", catClass: "badge-uiux",
+    desc: "Designed the full UI/UX for Tower Prime, an operational mobile application used by on-site workers at Pelindo Terminal Teluk Lamong. The app covers daily task tracking, shift reporting, and facility monitoring. Conducted user research and usability testing with actual terminal staff. The design was handed off to developers and is now live and actively used — available on the Google Play Store.",
+    tags: ["Figma","Mobile App","User Research","Usability Testing","Deployed"],
+    links: [
+      {label:"View on Play Store", url:"https://play.google.com/store/apps/details?id=com.teluklamong.tower.app&hl=id", icon:"bi-google-play", type:"primary"},
+      {label:"View on Figma", url:"https://www.figma.com/proto/fAqCU2hDdMoK8owg5r59ak/TOWER-APP?node-id=130-141&p=f&t=NgKedTJU3NpIIXeo-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=59%3A3&show-proto-sidebar=1", icon:"bi-window-stack", type:"ghost"}
+    ]
+  },
+  "Partner App — Pelindo Teluk Lamong": {
+    images: ["image/partnerproject.png"],
+    video: "video/projectpartner2.mp4",
+    cat: "UI/UX", catClass: "badge-uiux",
+    desc: "Proposed and designed a Partner App as a business solution for external truck drivers operating at Pelindo Terminal. The app streamlines gate-in/gate-out request submissions, approval tracking, and real-time status updates. Conducted stakeholder interviews to map pain points in the current manual process, then created high-fidelity Figma prototypes with a complete UX flow and design system.",
+    tags: ["Figma","UX Research","Business Solution","Prototyping"],
+    links: [
+      {label:"View on Figma", url:"https://www.figma.com/proto/NwLuPRKKuC9LdU2YZ4kpFw/PARTNER-APP?node-id=821-4067&p=f&t=anZObaLq2mjPKEQl-1&scaling=scale-down&content-scaling=fixed&page-id=77%3A2&starting-point-node-id=817%3A4000", icon:"bi-window-stack", type:"ghost"}
+    ]
+  },
+  "Voyageur — Smart Travel Recommendation App": {
+    images: ["image/bangkit1.png"],
+    cat: "Machine Learning", catClass: "badge-ml",
+    desc: "Capstone project for Bangkit Academy 2024 (Google, Tokopedia, Gojek & Traveloka). Developed a smart travel planning app that recommends nearby tourist destinations using a collaborative filtering ML model based on user preferences, budget range, and geolocation. Features a group trip planning mode where multiple users can vote on destinations, itineraries, and activities in real-time.",
+    tags: ["Machine Learning","Collaborative Filtering","Android","Bangkit","Travel Tech"],
+    links: [
+      {label:"View on GitHub", url:"https://github.com/Voyageur-Team", icon:"bi-github", type:"primary"},
+      {label:"View Presentation",
+  url:"https://www.canva.com/design/DAGYUEltaxo/djFOuAWMp1vtgR_wvxTK1g/view?utm_content=DAGYUEltaxo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h6131851969",
+  icon:"bi-easel-fill",
+  type:"ghost"
+},
+{label:"View on Figma", url:"https://www.figma.com/proto/lWTlIIcPclnOZmaLSMSJdN/Capstone-Project-Voyageur--C242-PS488----Bangkit-Academy-led-by-Google--GoTo--Traveloka?page-id=0%3A1&node-id=4-3&node-type=frame&viewport=393%2C102%2C0.58&t=OMyJZLbh6vTSeJTN-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2&show-proto-sidebar=1", icon:"bi-window-stack", type:"ghost"},
+{
+  label:"Watch Demo",
+  url:"https://www.youtube.com/watch?v=ccl4gbVwkTM",
+  icon:"bi-play-circle-fill",
+  type:"primary"
+}
+
+    ]
+  },
+  "AdventureWorks Data Warehouse Dashboard": {
+    images: ["image/adventurework1.png", "image/adventurework2.png", "image/adventurework3.png", "image/adventurework4.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Built a full data warehouse pipeline using the AdventureWorks dataset. Designed star schema dimensional models, then developed ETL processes using Python (Pandas, SQLAlchemy) and SQL Server to extract, transform, and load data into the warehouse. Created an interactive business dashboard on top of the warehouse to answer key business questions around sales performance, product trends, and regional revenue.",
+    tags: ["SQL Server","Python","ETL","Star Schema","Data Warehouse","OLAP"],
+    links: [
+      {label:"View on GitHub", url:"https://github.com/jihanhasna0110/adventure-works-dw", icon:"bi-github", type:"primary"}
+    ]
+  },
+  "SAYOOR App": {
+    images: ["image/sayoorapp_project.png"],
+    cat: "UI/UX", catClass: "badge-uiux",
+    desc: "Designed SAYOOR, a mobile app concept connecting college students living away from home with affordable fresh vegetables from local urban farmers. The design prioritizes accessibility, intuitive navigation, and a warm visual identity to promote healthy eating habits. Created full UX flow from onboarding to checkout, including vendor profile pages, product listings, and order tracking screens.",
+    tags: ["Figma","Mobile App","Health Tech","UX Flow","Social Impact"],
+    links: [
+      
+    ]
+  },
+  "TinyTech Web": {
+    images: ["image/tinytech.png"],
+    cat: "UI/UX", catClass: "badge-uiux",
+    desc: "Designed TinyTech, a gamified coding learning platform for elementary school children. The UI uses bright, friendly colors, large touch targets, and character-driven interactions to make programming concepts approachable and fun. Designed full web UI in Figma including lesson modules, coding challenges, badge/reward system, and parent dashboard.",
+    tags: ["Figma","EdTech","Kids UI","Gamification","Web Design"],
+    links: [
+    ]
+  },
+  "Bike Rental Dashboard": {
+    images: ["image/bike_rental1.png"],
+    cat: "Machine Learning", catClass: "badge-ml",
+    desc: "Built an interactive data analysis dashboard using Streamlit to explore bike rental demand patterns from the Capital Bikeshare dataset. The dashboard allows users to filter by season, weather condition, and hour of day to understand rental behavior. Data wrangling and feature engineering were done with Pandas in Google Colab, and visualizations were built with Matplotlib and Seaborn.",
+    tags: ["Python","Streamlit","Pandas","Matplotlib","Seaborn","EDA"],
+    links: [
+    ]
+  },
+  "Object Detection Tool": {
+    images: ["image/object_detection.png"],
+    cat: "Machine Learning", catClass: "badge-ml",
+    desc: "Developed a browser-based real-time object detection tool using TensorFlow.js and MobileNet transfer learning. The model was retrained to classify Rock, Paper, Scissors, Lizard, and Spock hand gestures from live webcam input. Training was done with a custom image dataset captured in various lighting conditions to improve model robustness. Achieved over 90% classification accuracy on test data.",
+    tags: ["TensorFlow.js","Transfer Learning","MobileNet","Computer Vision","JavaScript"],
+    links: [
+    ]
+  },
+  "COVID-19 Indonesia Dashboard": {
+    images: ["image/covid19_1.png", "image/covid19_2.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Built a Tableau public health dashboard analyzing COVID-19 data across Indonesian provinces. The dashboard reveals that 2022 was the peak year for total cases and deaths, with DKI Jakarta and West Java as the most affected regions. Includes trend analysis, recovery rate comparisons, and province-level heatmaps to support public health communication and policy awareness.",
+    tags: ["Tableau","Public Health","Data Visualization","Indonesia","Geospatial"],
+    links: [
+    ]
+  },
+  "Bikestore Sales Dashboard": {
+    images: ["image/bikestore_dashboard_project.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Developed a sales analytics dashboard for a fictional bike store using SQL Server and Microsoft Excel. Wrote complex SQL queries to extract top-performing sales reps, highest-spending customers, and best-selling product categories by month and region. Results were imported into Excel for pivot table analysis and interactive chart dashboards, providing a complete sales performance overview.",
+    tags: ["SQL Server","Excel","Pivot Tables","Sales Analytics","Data Cleaning"],
+    links: [
+    ]
+  },
+  "US Tech Funding Dashboard": {
+    images: ["image/techfunding_dashboard_project.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Analyzed a dataset of US technology company funding rounds using Python (Jupyter Notebook) for data cleaning and feature engineering. Built a Power BI dashboard revealing that B2B Software, Cloud Computing, and AI are the top sectors attracting venture capital. Visualizations include funding by stage (Seed, Series A–C), top investors, geographic distribution, and year-over-year growth trends.",
+    tags: ["Power BI","Python","Jupyter","VC Funding","Data Cleaning"],
+    links: [
+    ]
+  },
+  "Indonesia 5G Network Development Infographic": {
+    images: ["image/infografis1_proejct.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Designed a data-driven infographic on Indonesia's 5G network rollout progress. Covers adoption rate by region, infrastructure investment trends, comparison with neighboring ASEAN countries, and projected coverage milestones. Data sourced from Kominfo and GSMA reports. The infographic was designed to communicate complex telecom data to a general audience in a clear and engaging visual format.",
+    tags: ["Data Visualization","Infographic","Canva","Telecommunications","Research"],
+    links: [
+
+    ]
+  },
+  "Cybersecurity Awareness Infographic": {
+    images: ["image/infografis2_project.png"],
+    cat: "Data", catClass: "badge-data",
+    desc: "Created a cybersecurity awareness infographic targeting general internet users in Indonesia. Highlights the most common cyber threats (phishing, ransomware, data breaches), presents statistics on incident trends, and provides actionable digital safety tips. Designed with a dark, tech-inspired visual style to reinforce the seriousness of the topic while remaining approachable and shareable on social media.",
+    tags: ["Data Visualization","Infographic","Cybersecurity","Canva","Public Awareness"],
+    links: [
+      {
+  label:"View on Instagram",
+  url:"https://www.instagram.com/p/DAK4PM8v6lB/?igsh=MWV3dXd0NjU4aHJiaw==",
+  icon:"bi-instagram",
+  type:"ghost"
+}
+    ]
+  }
+};
+
+// Tambah di atas fungsi openProjPopup
+let projKeys = Object.keys(projData);
+let currentProjKeyIdx = 0;
+
+function openProjPopup(titleText) {
+  const d = projData[titleText];
+  if (!d) return;
+  currentProjKeyIdx = projKeys.indexOf(titleText);
+  projImages = d.images;
+  projIdx = 0;
+
+  const badge = document.getElementById('projBadge');
+  badge.textContent = d.cat;
+  badge.className = 'proj-info-badge ' + d.catClass;
+
+  document.getElementById('projTitle').textContent = titleText;
+  document.getElementById('projDesc').textContent = d.desc;
+  document.getElementById('projTags').innerHTML = d.tags.map(t =>
+    `<span class="proj-info-tag">${t}</span>`).join('');
+document.getElementById('projLinks').innerHTML = d.links.map(l =>
+  `<a class="proj-link-btn ${l.type}" href="${l.url}" target="_blank">
+    <i class="bi ${l.icon}"></i> ${l.label}
+  </a>`).join('');
+
+  renderProjSlide();
+  renderProjDots();
+  updateProjNavButtons();
+  document.getElementById('projNavPrev').style.display = 'flex';
+document.getElementById('projNavNext').style.display = 'flex';
+document.getElementById('projNavCounter').style.display = 'block';
+  document.getElementById('projOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+// Fungsi baru: navigasi antar project
+function navigateProject(dir) {
+  const newIdx = currentProjKeyIdx + dir;
+  if (newIdx < 0 || newIdx >= projKeys.length) return;
+  openProjPopup(projKeys[newIdx]);
+}
+
+function updateProjNavButtons() {
+  document.getElementById('projNavPrev').disabled = currentProjKeyIdx === 0;
+  document.getElementById('projNavNext').disabled = currentProjKeyIdx === projKeys.length - 1;
+  document.getElementById('projNavCounter').textContent =
+    `${currentProjKeyIdx + 1} / ${projKeys.length}`;
+}
+
+
+function closeProjPopupDirect() {
+  const v = document.getElementById('projSlideVideo');
+  if (v) { v.pause(); v.src = ''; }
+  const ifr = document.getElementById('projSlideIframe');
+  if (ifr) ifr.src = '';
+  document.getElementById('projOverlay').classList.remove('active');
+  document.getElementById('projNavPrev').style.display = 'none';
+document.getElementById('projNavNext').style.display = 'none';
+document.getElementById('projNavCounter').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function closeProjPopup(e) {
+  if (e.target === document.getElementById('projOverlay')) closeProjPopupDirect();
+}
+
+function renderProjSlide() {
+  const container = document.getElementById('projSlideImg').parentElement;
+  const existing = document.getElementById('projSlideImg');
+  const existingVideo = document.getElementById('projSlideVideo');
+  const existingIframe = document.getElementById('projSlideIframe');
+
+  const d = projData[projKeys[currentProjKeyIdx]];
+  const totalSlides = projImages.length + (d.video ? 1 : 0);
+  const isVideoSlide = d.video && projIdx === projImages.length;
+
+  // Sembunyikan semua dulu
+  existing.style.display = 'none';
+  if (existingVideo) { existingVideo.pause(); existingVideo.style.display = 'none'; }
+  if (existingIframe) existingIframe.style.display = 'none';
+
+  if (isVideoSlide) {
+    const isLocal = !d.video.startsWith('http');
+    if (isLocal) {
+      // Video lokal — pakai <video> tag
+      if (!existingVideo) {
+        const vid = document.createElement('video');
+        vid.id = 'projSlideVideo';
+        vid.style.cssText = 'width:100%;height:auto;max-height:520px;min-height:300px;display:block;background:#000;object-fit:contain;';
+        vid.controls = true;
+        vid.autoplay = true;
+        vid.loop = false;
+        container.insertBefore(vid, existing);
+      }
+      const v = document.getElementById('projSlideVideo');
+      v.src = d.video;
+      v.style.display = 'block';
+      v.load();
+      v.play().catch(()=>{});
+    } else {
+      // Video dari URL (Drive/YouTube) — pakai iframe
+      if (!existingIframe) {
+        const iframe = document.createElement('iframe');
+        iframe.id = 'projSlideIframe';
+        iframe.style.cssText = 'width:100%;height:100%;min-height:420px;border:none;display:block;';
+        iframe.allow = 'autoplay; fullscreen';
+        container.insertBefore(iframe, existing);
+      }
+      const ifr = document.getElementById('projSlideIframe');
+      ifr.src = d.video + (d.video.includes('?') ? '&' : '?') + 'autoplay=1';
+      ifr.style.display = 'block';
+    }
+  } else {
+    existing.src = projImages[projIdx];
+    existing.style.display = 'block';
+  }
+
+  document.getElementById('projPrev').disabled = projIdx === 0;
+  document.getElementById('projNext').disabled = projIdx === totalSlides - 1;
+  document.querySelectorAll('.proj-sdot').forEach((dot, i) => dot.classList.toggle('active', i === projIdx));
+}
+
+function renderProjDots() {
+  const d = projData[projKeys[currentProjKeyIdx]];
+  const totalSlides = projImages.length + (d.video ? 1 : 0);
+  document.getElementById('projDots').innerHTML = Array.from({length: totalSlides}, (_, i) => {
+    const isVid = d.video && i === projImages.length;
+    return `<div class="proj-sdot ${i===projIdx?'active':''} ${isVid?'proj-sdot-video':''}" onclick="projGoTo(${i})" title="${isVid?'Play Video':''}">
+      ${isVid ? '<i class="bi bi-play-fill" style="font-size:8px;line-height:1;"></i>' : ''}
+    </div>`;
+  }).join('');
+}
+
+function projSlide(dir) {
+  const d = projData[projKeys[currentProjKeyIdx]];
+  const totalSlides = projImages.length + (d.video ? 1 : 0);
+  projIdx = Math.max(0, Math.min(totalSlides - 1, projIdx + dir));
+  renderProjSlide();
+}
+
+function projGoTo(i) { projIdx = i; renderProjSlide(); }
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('projOverlay').classList.contains('active')) return;
+  if (e.key === 'Escape') { closeProjPopupDirect(); return; }
+  if (e.shiftKey && e.key === 'ArrowLeft') { navigateProject(-1); return; }
+  if (e.shiftKey && e.key === 'ArrowRight') { navigateProject(1); return; }
+  if (e.key === 'ArrowLeft') projSlide(-1);
+  if (e.key === 'ArrowRight') projSlide(1);
+});
+
+// Attach click handler to each project card
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.querySelector('.project-title')?.textContent?.trim();
+    if (title) openProjPopup(title);
+  });
+});
+</script>
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBWsv9tLPZvZnfw5gl2-JWoL53aZXnwr1U",
+    authDomain: "portfolio-jihan-c36ac.firebaseapp.com",
+    projectId: "portfolio-jihan-c36ac",
+    storageBucket: "portfolio-jihan-c36ac.firebasestorage.app",
+    messagingSenderId: "844103247282",
+    appId: "1:844103247282:web:ab0bda22fc196c25c030ab"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ── Load approved testimonials ──
+  async function loadTestimonials() {
+    const grid = document.getElementById('testimonial-grid');
+    try {
+      const q = query(
+        collection(db, "testimonials"),
+        where("status", "==", "approved"),
+        orderBy("createdAt", "desc")
+      );
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;">
+          <i class="bi bi-chat-dots" style="font-size:2rem;"></i>
+          <p style="margin-top:0.5rem;font-size:0.85rem;">No testimonials yet. Be the first!</p>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = '';
+      snap.forEach(doc => {
+        const d = doc.data();
+        const stars = '★'.repeat(d.rating || 5) + '☆'.repeat(5 - (d.rating || 5));
+        grid.innerHTML += `
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;transition:transform 0.2s,border-color 0.2s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='var(--accent)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+            <div style="color:#f59e0b;font-size:0.9rem;letter-spacing:2px;">${stars}</div>
+            <p style="color:var(--muted);font-size:0.85rem;line-height:1.7;flex:1;">"${d.message}"</p>
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.9rem;flex-shrink:0;">
+                ${d.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <div style="font-weight:700;color:var(--white);font-size:0.82rem;">${d.name}</div>
+                <div style="font-size:0.72rem;color:var(--accent2);">${d.role} · ${d.org}</div>
+              </div>
+            </div>
+          </div>`;
+      });
+    } catch(e) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:1rem;font-size:0.82rem;">Failed to load testimonials.</div>`;
+    }
+  }
+  loadTestimonials();
+
+  // ── Submit testimonial ──
+  window.submitTestimonial = async function() {
+    const name = document.getElementById('ti-name').value.trim();
+    const role = document.getElementById('ti-role').value.trim();
+    const org  = document.getElementById('ti-org').value.trim();
+    const msg  = document.getElementById('ti-msg').value.trim();
+    const msgBox = document.getElementById('testi-msg');
+
+    if (!name || !role || !org || !msg) {
+      msgBox.style.display = 'block';
+      msgBox.style.background = 'rgba(239,68,68,0.1)';
+      msgBox.style.color = '#f87171';
+      msgBox.textContent = '⚠️ Please fill in all fields.';
+      return;
+    }
+
+    // Ubah tombol submit jadi loading
+    const submitBtn = document.querySelector('#testi-modal-overlay button[onclick="submitTestimonial()"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.7';
+
+    try {
+      await addDoc(collection(db, "testimonials"), {
+        name, role, org,
+        message: msg,
+        rating: window._tiRating || 5,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+
+      // Tutup modal testimonial
+      document.getElementById('testi-modal-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+
+      // Reset form
+      document.getElementById('ti-name').value = '';
+      document.getElementById('ti-role').value = '';
+      document.getElementById('ti-org').value = '';
+      document.getElementById('ti-msg').value = '';
+      window._tiRating = 0;
+      for (let i = 1; i <= 5; i++) {
+        const s = document.getElementById('star-' + i);
+        if (s) { s.style.color = '#3d3f5c'; s.style.transform = 'scale(1)'; }
+      }
+      document.getElementById('rating-label').textContent = 'Click to rate';
+      document.getElementById('rating-label').style.color = '';
+
+      // Tampilkan toast notifikasi
+      showToast(name);
+
+    } catch(e) {
+      msgBox.style.display = 'block';
+      msgBox.style.background = 'rgba(239,68,68,0.1)';
+      msgBox.style.color = '#f87171';
+      msgBox.textContent = '❌ Failed to submit. Please try again.';
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+    }
+  };
+</script>
+
+<script>
+
+// star rating
+
+  let _tiRating = 0;
+  window._tiRating = 0;
+
+  const ratingLabels = ['','Poor','Fair','Good','Very Good','Excellent ⭐'];
+
+  function openTestiModal() {
+    document.getElementById('testi-modal-overlay').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTestiModal() {
+    document.getElementById('testi-modal-overlay').style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('testi-msg').style.display = 'none';
+  }
+
+  function showToast(name) {
+  // Buat elemen toast kalau belum ada
+  let toast = document.getElementById('testi-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'testi-toast';
+    document.body.appendChild(toast);
+  }
+
+  toast.innerHTML = `
+    <div style="display:flex;align-items:flex-start;gap:0.85rem;">
+      <div style="width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">🎉</div>
+      <div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;margin-bottom:0.2rem;">Thank you, ${name}!</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Your testimonial has been submitted.</div>
+      </div>
+    </div>
+  `;
+
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--card);
+    border: 1px solid rgba(108,99,255,0.4);
+    border-radius: 18px;
+    padding: 1.1rem 1.25rem;
+    max-width: 340px;
+    z-index: 999999;
+    box-shadow: 0 8px 32px rgba(108,99,255,0.2);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+  `;
+
+  // Animasi masuk
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      toast.style.transform = 'translateY(0)';
+      toast.style.opacity = '1';
+    });
+  });
+
+  // Auto hilang setelah 5 detik
+  clearTimeout(window._toastTimeout);
+  window._toastTimeout = setTimeout(() => {
+    toast.style.transform = 'translateY(20px)';
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 400);
+  }, 5000);
+}
+
+  // Klik di luar modal = tutup
+  document.getElementById('testi-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeTestiModal();
+  });
+
+  // ESC = tutup
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('testi-modal-overlay').style.display === 'flex') {
+      closeTestiModal();
+    }
+  });
+
+  function updateStars(count, color) {
+    for (let i = 1; i <= 5; i++) {
+      const s = document.getElementById('star-' + i);
+      if (!s) return;
+      s.style.color = i <= count ? color : '#3d3f5c';
+      s.style.transform = i <= count ? 'scale(1.15)' : 'scale(1)';
+    }
+  }
+
+  function setRating(val) {
+    window._tiRating = val;
+    updateStars(val, '#f59e0b');
+    document.getElementById('rating-label').textContent = ratingLabels[val];
+    document.getElementById('rating-label').style.color = '#f59e0b';
+  }
+
+  function hoverRating(val) {
+    updateStars(val, '#fbbf24');
+  }
+
+  function resetHover() {
+    updateStars(window._tiRating, '#f59e0b');
+    if (window._tiRating === 0) {
+      for (let i = 1; i <= 5; i++) {
+        const s = document.getElementById('star-' + i);
+        if (s) { s.style.color = '#3d3f5c'; s.style.transform = 'scale(1)'; }
+      }
+    }
+  }
+</script>
+</body>
+</html>
